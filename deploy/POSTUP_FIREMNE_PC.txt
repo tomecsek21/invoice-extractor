@@ -1,0 +1,103 @@
+===============================================================
+  POSTUP: Ako dostat Invoice Extractor na firemne PC
+===============================================================
+
+SITUACIA:
+- Na osobnom PC mas hotovu aplikaciu v C:\Users\tomas\PwC_Scan_Porovnanie\deploy\InvoiceExtractor.zip (77 MB)
+- Na firemnom PC: USB blokovane, web download blokovany, ale pip a git funguju
+
+===============================================================
+  MOZNOST 1: GitHub (odporucane)
+===============================================================
+
+--- Na OSOBNOM PC (tento pocitac): ---
+
+1. Vytvor si GitHub ucet na https://github.com
+2. Vytvor novy PRIVATNY repozitar: "invoice-extractor"
+3. Spusti tieto prikazy:
+
+   cd C:\Users\tomas\PwC_Scan_Porovnanie
+   git init
+   git add main.py app/ requirements.txt deploy/spusti.bat deploy/setup_firemne_pc.bat deploy/install_all.py
+   git commit -m "Invoice Extractor - zdrojovy kod"
+   git remote add origin https://github.com/TVOJ_USERNAME/invoice-extractor.git
+   git push -u origin main
+
+4. Pre Tesseract + Poppler binárky (77 MB) - tieto su prilis velke pre GitHub.
+   RIESENIE: Nahraj InvoiceExtractor.zip na GitHub Releases:
+   - Chod na https://github.com/TVOJ_USERNAME/invoice-extractor/releases
+   - Klikni "Create a new release"
+   - Tag: v1.0
+   - Priloha: nahraj InvoiceExtractor.zip
+   - Publikuj
+
+--- Na FIREMNOM PC: ---
+
+5. git clone https://github.com/TVOJ_USERNAME/invoice-extractor.git
+6. pip install -r requirements.txt
+7. Stiahni Release (InvoiceExtractor.zip) cez git alebo curl:
+   - Ak funguje: Stiahni z GitHub Releases cez browser
+   - Ak nie: Pozri Moznost 2
+
+8. Rozbal tools/ priecinok z ZIP do klonu
+9. python main.py
+
+
+===============================================================
+  MOZNOST 2: pip install z GitHub (len zdrojovy kod, bez OCR)
+===============================================================
+
+Na firemnom PC staci:
+
+   pip install git+https://github.com/TVOJ_USERNAME/invoice-extractor.git
+
+   ALEBO rucne:
+   git clone https://github.com/TVOJ_USERNAME/invoice-extractor.git
+   cd invoice-extractor
+   pip install -r requirements.txt
+   python main.py
+
+POZNAMKA: Toto nainstaluje len zdrojovy kod + Python kniznice.
+Tesseract a Poppler nebudu - aplikacia bude fungovat LEN pre
+elektricke PDF (s textom). Skenovane PDF (OCR) nebudu fungovat.
+
+
+===============================================================
+  MOZNOST 3: Ak git clone z github.com NEFUNGUJE
+===============================================================
+
+Ak firewall blokuje aj github.com:
+
+1. Na OSOBNOM PC: Vytvor offline pip balicky
+   cd C:\Users\tomas\PwC_Scan_Porovnanie
+   pip download -r requirements.txt -d pip_packages/
+
+2. Daj VSE na jedno miesto:
+   - Zdrojovy kod (main.py, app/)
+   - pip_packages/ priecinok
+   - tools/tesseract/ a tools/poppler/
+
+3. Posli to kolegovi:
+   - Cez firemny email (ak neprekroci limit priloh)
+   - Poziadaj IT o vynimku pre konkretny ZIP subor
+   - Poziadaj IT o instalciu Tesseract OCR na firemne PC
+
+4. Na firemnom PC:
+   pip install --no-index --find-links=pip_packages/ -r requirements.txt
+   python main.py
+
+
+===============================================================
+  MOZNOST 4: Bez Tesseract/Poppler (len elektricke PDF)
+===============================================================
+
+Ak sa neda dostat Tesseract na firemne PC:
+
+Na firemnom PC staci:
+   git clone <repo>
+   pip install requests requests-ntlm requests-negotiate-sspi customtkinter pdfplumber openpyxl Pillow
+   python main.py
+
+Aplikacia bude fungovat pre ELEKTRICKE PDF (s textom).
+Vacsina modernych faktur je elektronickych - OCR potrebujes
+len pre skenovane/ofotkene faktury.

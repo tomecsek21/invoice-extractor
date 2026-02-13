@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.spec.bak
+
+# PyInstaller
+*.manifest
+*.spec.bak
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# App config (lokálne údaje)
+config/
+*.log
+
+# Deploy artefakty (velke subory)
+deploy/InvoiceExtractor/
+deploy/InvoiceExtractor.zip
+deploy/pip_packages/
+
+# Tools (binárky - tieto su v GitHub Release, nie v repo)
+tools/
+
+# Claude
+.claude/
+nul
