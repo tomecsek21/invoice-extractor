@@ -120,11 +120,11 @@ class InvoiceExtractorApp(ctk.CTk):
         )
 
         ctk.CTkLabel(ntlm_frame, text="Doména:").grid(row=1, column=0, padx=10, pady=3, sticky="e")
-        self.domain_entry = ctk.CTkEntry(ntlm_frame, placeholder_text="CORP", width=200)
+        self.domain_entry = ctk.CTkEntry(ntlm_frame, placeholder_text="nechaj prázdne ak sa prihlasuješ emailom", width=350)
         self.domain_entry.grid(row=1, column=1, padx=10, pady=3, sticky="w")
 
-        ctk.CTkLabel(ntlm_frame, text="Meno:").grid(row=2, column=0, padx=10, pady=3, sticky="e")
-        self.username_entry = ctk.CTkEntry(ntlm_frame, placeholder_text="username", width=200)
+        ctk.CTkLabel(ntlm_frame, text="Meno/Email:").grid(row=2, column=0, padx=10, pady=3, sticky="e")
+        self.username_entry = ctk.CTkEntry(ntlm_frame, placeholder_text="meno@firma.com alebo DOMENA\\meno", width=350)
         self.username_entry.grid(row=2, column=1, padx=10, pady=3, sticky="w")
 
         ctk.CTkLabel(ntlm_frame, text="Heslo:").grid(row=3, column=0, padx=10, pady=3, sticky="e")
@@ -306,8 +306,8 @@ class InvoiceExtractorApp(ctk.CTk):
         username = self.username_entry.get().strip()
         password = self.password_entry.get()
 
-        if not domain or not username or not password:
-            self._log("Vyplňte doménu, meno a heslo", "ERROR")
+        if not username or not password:
+            self._log("Vyplňte meno/email a heslo", "ERROR")
             return
 
         self._log(f"Pripájam sa cez NTLM ({domain}\\{username})...")
